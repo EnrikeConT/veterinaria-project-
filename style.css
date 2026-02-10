@@ -1,0 +1,225 @@
+/* Variables CSS */
+:root {
+    --primary: #2C3E50;
+    --secondary: #18BC9C;
+    --accent: #F39C12;
+    --light-bg: #f8f9fa;
+    --dark-text: #2c3e50;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--dark-text);
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--primary) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--secondary) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 90vh;
+    background: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee') no-repeat center center/cover;
+    position: relative;
+    margin-top: 56px; /* Offset for fixed navbar */
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(44, 62, 80, 0.6); /* Overlay oscuro sobre imagen */
+    z-index: 1;
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-accent:hover {
+    background-color: #d68910;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+    color: white;
+}
+
+/* Servicios */
+.service-card {
+    transition: transform 0.3s;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+}
+
+.service-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -30px;
+    position: relative;
+    border: 4px solid white;
+}
+
+/* Equipo */
+.team-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid var(--secondary);
+    transition: transform 0.3s;
+}
+
+.team-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Testimonios (Estilos Especiales) */
+.testimonial-wrapper {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 50px; /* Espacio para botones */
+}
+
+.testimonial-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 10px;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.testimonial-track::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.testimonial-card {
+    min-width: 24%; /* 4 por vista aprox */
+    background: white;
+    position: relative;
+    border-radius: 15px;
+    z-index: 1;
+    margin: 5px;
+}
+
+/* Efecto Arcoiris Animado en borde */
+.testimonial-card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 18px;
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    z-index: -1;
+    background-size: 400%;
+    animation: rainbow 10s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0 0; }
+    50% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
+}
+
+.card-content {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.img-container img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    margin-bottom: 10px;
+    /* Animación Latido */
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.nav-btn:hover {
+    background: var(--accent);
+}
+
+.prev-btn { left: 0; }
+.next-btn { right: 0; }
+
+/* Responsividad Testimonios */
+@media (max-width: 992px) {
+    .testimonial-card { min-width: 48%; } /* 2 por vista */
+}
+@media (max-width: 576px) {
+    .testimonial-card { min-width: 95%; } /* 1 por vista */
+}
+
+/* Contacto */
+.contact-info-card {
+    transition: transform 0.3s;
+}
+
+.contact-info-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* Social Icons */
+.social-icons a {
+    transition: color 0.3s;
+}
+.social-icons a:hover {
+    color: var(--accent) !important;
+}
